@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23182B49'/%3E%3Ccircle cx='8' cy='16' r='3.5' fill='%23D49A3A'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23F5EFE2'/%3E%3Ccircle cx='24' cy='16' r='3.5' fill='%23C8553D'/%3E%3C/svg%3E">
+<title>Three Dots Young Fashions — Preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background-color:#F7F3EA;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 3 45 24 24 45 3 24Z' fill='none' stroke='%23D3DAE6' stroke-width='1.5'/%3E%3Cpath d='M24 13 35 24 24 35 13 24Z' fill='none' stroke='%23E1E5EE' stroke-width='1'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23C5D0E0'/%3E%3Ccircle cx='48' cy='0' r='2' fill='%23C5D0E0'/%3E%3Ccircle cx='0' cy='48' r='2' fill='%23C5D0E0'/%3E%3Ccircle cx='48' cy='48' r='2' fill='%23C5D0E0'/%3E%3C/svg%3E");background-size:48px 48px;background-repeat:repeat;color:#111827;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.4;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #C8963E;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;border:1.5px solid #94A3B8;background:#FFFFFF;color:#182B49;font-weight:700;line-height:1.2;text-align:center}
+.btn:hover{border-color:#182B49}
+.btn.on,.btn.primary{background:#182B49;border-color:#182B49;color:#FFFFFF}
+.btn.accent{background:#8F2D3B;border-color:#8F2D3B;color:#FFFFFF}
+.btn.green{background:#0F5132;border-color:#0F5132;color:#FFFFFF}
+.btn.sm{min-height:34px;padding:5px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.wrap{max-width:1120px;margin:0 auto;padding:0 12px}
+
+/* top preview bar */
+.pvbar{position:sticky;top:0;z-index:50;background:#FFFFFF;border-bottom:2px solid #182B49;box-shadow:0 2px 6px rgba(24,43,73,.12)}
+.pvbar .in{max-width:1120px;margin:0 auto;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.pvgrp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pvlbl{font-size:12px;font-weight:800;color:#374151;text-transform:uppercase;letter-spacing:.04em}
+.pvnote{font-size:12px;color:#374151;width:100%}
+.seg{display:inline-flex;border:1.5px solid #94A3B8;border-radius:10px;overflow:hidden;background:#FFFFFF}
+.seg button{border:0;background:#FFFFFF;color:#182B49;font-weight:700;padding:8px 12px;min-height:40px}
+.seg button+button{border-left:1.5px solid #94A3B8}
+.seg button.on{background:#182B49;color:#FFFFFF}
+
+/* frame */
+.frame{margin:0 auto;width:100%}
+body.mode-desktop .frame{min-width:1024px}
+body.mode-mobile .frame{max-width:412px;border-left:2px solid #CBD5E1;border-right:2px solid #CBD5E1;background-color:#F7F3EA}
+@media (max-width:430px){body.mode-mobile .frame{border-left:0;border-right:0}}
+
+/* header */
+.hdr{background:#FFFFFF;border-bottom:1px solid #E2E8F0}
+.hdr .in{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{flex:none;width:44px;height:44px;border-radius:50%;background:#182B49;display:flex;align-items:center;justify-content:center;gap:4px}
+.logo i{display:block;width:8px;height:8px;border-radius:50%;background:#D49A3A}
+.logo i:nth-child(2){background:#F5EFE2}
+.logo i:nth-child(3){background:#C8553D}
+.bname{font-weight:900;font-size:18px;color:#182B49;line-height:1.1;letter-spacing:-.01em}
+.btag{font-size:12px;color:#374151;font-weight:600}
+.cartbtn{position:relative;white-space:nowrap}
+.cartbtn b{display:inline-block;min-width:22px;padding:1px 6px;border-radius:99px;background:#8F2D3B;color:#FFFFFF;font-size:12px;margin-left:4px}
+
+/* trims */
+.trim-asooke{height:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Crect width='60' height='30' fill='%23EFE6D5'/%3E%3Crect y='3' width='60' height='24' fill='%231B2A41'/%3E%3Crect x='18' y='3' width='24' height='24' fill='%238F2D3B'/%3E%3Crect x='4' y='3' width='1' height='24' fill='%23EFE6D5'/%3E%3Crect x='8' y='3' width='1' height='24' fill='%23EFE6D5'/%3E%3Crect x='51' y='3' width='1' height='24' fill='%23EFE6D5'/%3E%3Crect x='55' y='3' width='1' height='24' fill='%23EFE6D5'/%3E%3Crect y='5' width='60' height='1' fill='%23C8963E'/%3E%3Crect y='24' width='60' height='1' fill='%23C8963E'/%3E%3Cpath d='M30 7 39 15 30 23 21 15Z' fill='%23C8963E'/%3E%3Cpath d='M30 11 35 15 30 19 25 15Z' fill='%238F2D3B'/%3E%3Crect y='0' width='60' height='1' fill='%231B2A41'/%3E%3Crect y='29' width='60' height='1' fill='%231B2A41'/%3E%3C/svg%3E");background-size:60px 30px;background-repeat:repeat-x}
+.trim-bead{height:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Crect width='32' height='16' fill='%23F5EFE2'/%3E%3Crect y='0' width='32' height='2' fill='%2316263F'/%3E%3Crect y='14' width='32' height='2' fill='%2316263F'/%3E%3Cpath d='M8 3 13 8 8 13 3 8Z' fill='%23A8442A'/%3E%3Cpath d='M24 3 29 8 24 13 19 8Z' fill='%23245953'/%3E%3Cpath d='M0 5.5 2.5 8 0 10.5-2.5 8Z M32 5.5 34.5 8 32 10.5 29.5 8Z M16 5.5 18.5 8 16 10.5 13.5 8Z' fill='%23D49A3A'/%3E%3C/svg%3E");background-size:32px 16px;background-repeat:repeat-x;border-top:1px solid #E7DFCF;border-bottom:1px solid #E7DFCF}
+
+/* hero */
+.hero{background-color:#182B49;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect x='6' y='6' width='68' height='68' fill='none' stroke='%23F4EFE4' stroke-opacity='.28' stroke-width='2'/%3E%3Crect x='14' y='14' width='52' height='52' fill='none' stroke='%23F4EFE4' stroke-opacity='.22' stroke-width='1.5'/%3E%3Cpath d='M40 22 58 40 40 58 22 40Z' fill='none' stroke='%23D49A3A' stroke-opacity='.55' stroke-width='2'/%3E%3Ccircle cx='40' cy='40' r='4' fill='%23F4EFE4' fill-opacity='.35'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23F4EFE4' fill-opacity='.3'/%3E%3Ccircle cx='80' cy='0' r='3' fill='%23F4EFE4' fill-opacity='.3'/%3E%3Ccircle cx='0' cy='80' r='3' fill='%23F4EFE4' fill-opacity='.3'/%3E%3Ccircle cx='80' cy='80' r='3' fill='%23F4EFE4' fill-opacity='.3'/%3E%3C/svg%3E");background-size:80px 80px;background-repeat:repeat;color:#FFFFFF;padding:26px 18px}
+.hero h1{margin:0 0 6px;font-size:26px;line-height:1.15;color:#FFFFFF;font-weight:900}
+.hero p{margin:0;color:#F4EFE4;font-size:15px;max-width:560px}
+.hero .pill{display:inline-block;margin-top:12px;padding:5px 12px;border-radius:99px;background:#D49A3A;color:#111827;font-weight:800;font-size:13px}
+body.mode-desktop .hero{padding:44px 32px}
+body.mode-desktop .hero h1{font-size:38px}
+
+/* categories */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.cats .btn{white-space:nowrap;border-radius:99px;flex:none}
+body.mode-desktop .cats{flex-wrap:wrap}
+
+/* grid */
+.grid{display:grid;gap:12px;padding:4px 12px 18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.mode-desktop .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:6px 14px 26px}
+.card{background:#FFFFFF;border:1px solid #D6DCE5;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(24,43,73,.08)}
+.ph{position:relative;aspect-ratio:3/4;background:#EFE9DC;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.badge{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:800;background:#0F5132;color:#FFFFFF}
+.badge.so{background:#8F2D3B}
+.cb{padding:9px 10px 11px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ct{font-weight:800;color:#111827;font-size:14px;line-height:1.25}
+.cc{font-size:12px;color:#374151;font-weight:600}
+.price{font-weight:900;color:#111827;font-size:19px;letter-spacing:-.01em}
+.sizes{display:flex;gap:5px;flex-wrap:wrap}
+.sizes button{min-width:32px;min-height:30px;padding:3px 7px;border-radius:7px;border:1.5px solid #94A3B8;background:#FFFFFF;color:#182B49;font-weight:700;font-size:12px}
+.sizes button.on{background:#182B49;border-color:#182B49;color:#FFFFFF}
+.card .add{margin-top:auto}
+.soldout .ph img{filter:grayscale(.8);opacity:.6}
+.empty{padding:30px 14px;text-align:center;color:#374151;font-weight:600}
+
+/* panels */
+.panel{background:#FFFFFF;border:1px solid #D6DCE5;border-radius:14px;padding:12px;margin:12px;box-shadow:0 1px 3px rgba(24,43,73,.08)}
+.panel h2{margin:0 0 8px;font-size:17px;color:#182B49;font-weight:900}
+.panel h3{margin:10px 0 6px;font-size:14px;color:#182B49}
+.muted{color:#374151;font-size:13px}
+.cart-item{display:flex;gap:10px;padding:9px 0;border-top:1px solid #E5E7EB;align-items:center}
+.cart-item img{width:54px;height:72px;object-fit:cover;border-radius:7px;background:#EFE9DC;flex:none}
+.ci-main{flex:1;min-width:0}
+.qty{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:30px;height:30px;border-radius:7px;border:1.5px solid #94A3B8;background:#FFFFFF;color:#182B49;font-weight:900}
+.row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:#111827}
+.row.total{border-top:2px solid #182B49;margin-top:6px;padding-top:8px;font-weight:900;font-size:17px}
+label.f{display:block;font-weight:700;color:#182B49;font-size:13px;margin:8px 0 4px}
+input[type=text],input[type=number],select{width:100%;min-height:40px;padding:7px 10px;border:1.5px solid #94A3B8;border-radius:9px;background:#FFFFFF;color:#111827;font-weight:600}
+.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pay .btn{min-height:38px;font-size:13px}
+.note{background:#FFF7E0;border:1px solid #C8963E;color:#111827;border-radius:9px;padding:8px 10px;font-size:13px;margin-top:8px}
+.ok{background:#E6F4EC;border:1px solid #0F5132;color:#0F5132;border-radius:9px;padding:8px 10px;font-size:13px;margin-top:8px;font-weight:700}
+.full{width:100%}
+
+/* admin */
+.admin{padding-bottom:20px}
+.ahero{background:#FFFFFF;margin:12px;border:2px solid #182B49;border-radius:14px;padding:12px}
+.ahero h2{margin:0;color:#182B49;font-size:19px;font-weight:900}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.mode-desktop .admin .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 4px;align-items:start}
+.unit{display:inline-flex;border:1.5px solid #94A3B8;border-radius:9px;overflow:hidden}
+.unit button{border:0;background:#FFFFFF;color:#182B49;font-weight:800;min-width:44px;min-height:40px}
+.unit button+button{border-left:1.5px solid #94A3B8}
+.unit button.on{background:#182B49;color:#FFFFFF}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.flex input{flex:1;min-width:80px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 5px;border-bottom:1px solid #E5E7EB;color:#111827;vertical-align:middle}
+th{color:#182B49;font-size:12px;text-transform:uppercase;letter-spacing:.03em;background:#F7F3EA}
+td.num,th.num{text-align:right;white-space:nowrap}
+.profit{color:#0F5132;font-weight:800}
+.aitem{display:flex;gap:10px;border-top:1px solid #E5E7EB;padding:10px 0}
+.aitem img{width:64px;height:84px;object-fit:cover;border-radius:7px;background:#EFE9DC;flex:none}
+.amain{flex:1;min-width:0}
+.flag{display:inline-block;background:#8F2D3B;color:#FFFFFF;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin:3px 0}
+.changed{display:inline-block;background:#0F5132;color:#FFFFFF;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin:3px 0}
+.math{font-size:12.5px;color:#374151;margin-top:4px}
+.math b{color:#111827}
+.math .profit{color:#0F5132}
+.small{font-size:12px;color:#374151}
+.tgl{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#182B49}
+.tgl input{width:22px;height:22px;accent-color:#182B49}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.stat div{flex:1;min-width:90px;background:#F7F3EA;border:1px solid #D6DCE5;border-radius:10px;padding:7px 9px}
+.stat b{display:block;font-size:18px;color:#111827}
+.stat span{font-size:12px;color:#374151;font-weight:600}
+.log li{font-size:12.5px;color:#374151;margin:2px 0}
+
+/* heritage + footer */
+.heritage{background:#FFFFFF;margin:0 12px 14px;border:1px solid #D6DCE5;border-radius:14px;overflow:hidden}
+.heritage .adire{height:70px;background-color:#182B49;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect x='6' y='6' width='68' height='68' fill='none' stroke='%23F4EFE4' stroke-opacity='.28' stroke-width='2'/%3E%3Crect x='14' y='14' width='52' height='52' fill='none' stroke='%23F4EFE4' stroke-opacity='.22' stroke-width='1.5'/%3E%3Cpath d='M40 22 58 40 40 58 22 40Z' fill='none' stroke='%23D49A3A' stroke-opacity='.55' stroke-width='2'/%3E%3Ccircle cx='40' cy='40' r='4' fill='%23F4EFE4' fill-opacity='.35'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23F4EFE4' fill-opacity='.3'/%3E%3Ccircle cx='80' cy='0' r='3' fill='%23F4EFE4' fill-opacity='.3'/%3E%3Ccircle cx='0' cy='80' r='3' fill='%23F4EFE4' fill-opacity='.3'/%3E%3Ccircle cx='80' cy='80' r='3' fill='%23F4EFE4' fill-opacity='.3'/%3E%3C/svg%3E");background-size:80px 80px}
+.heritage .txt{padding:10px 12px}
+.heritage h2{margin:0 0 4px;font-size:16px;color:#182B49}
+.ftr{background:#FFFFFF;color:#374151;text-align:center;padding:14px 12px;font-size:13px}
+.ftr b{color:#182B49}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#182B49;color:#FFFFFF;padding:9px 14px;border-radius:10px;font-weight:700;font-size:14px;z-index:90;box-shadow:0 4px 12px rgba(0,0,0,.25);max-width:92vw}
+</style>
+</head>
+<body class="mode-mobile">
+
+<div class="pvbar">
+ <div class="in">
+  <div class="pvgrp"><span class="pvlbl">View</span>
+   <div class="seg" role="tablist"><button id="vStore" class="on" data-view="store">Storefront</button><button id="vAdmin" data-view="admin">Phone Admin</button></div>
+  </div>
+  <div class="pvgrp"><span class="pvlbl">Layout</span>
+   <div class="seg"><button id="mMobile" class="on" data-mode="mobile">📱 Mobile</button><button id="mDesktop" data-mode="desktop">🖥 Desktop</button></div>
+  </div>
+  <div class="pvnote">Preview for review only — tap <b>Desktop</b> to see the wide 3-column layout (on a phone it shrinks to fit your screen). Try the <b>Phone Admin</b> to change markups and categories.</div>
+ </div>
+</div>
+
+<div class="frame" id="frame">
+ <header class="hdr"><div class="in">
+  <div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i></div>
+   <div><div class="bname">Three Dots Young Fashions</div><div class="btag">Youth fashion · Retail store</div></div></div>
+  <button class="btn cartbtn" id="cartBtn">🛒 Cart <b id="cartCount">0</b></button>
+ </div></header>
+ <div class="trim-asooke" role="presentation"></div>
+
+ <!-- STOREFRONT -->
+ <main id="store">
+  <section class="hero">
+   <h1>Fresh styles for young fashion lovers</h1>
+   <p>Shop gowns, dresses and two-piece sets, browse by category, pick your size and check out easily. New pieces arrive often.</p>
+   <span class="pill">Retail prices in ₦ · Pay on delivery available in select cities</span>
+  </section>
+  <div class="trim-bead" role="presentation"></div>
+  <nav class="cats" id="cats" aria-label="Categories"></nav>
+  <section class="grid" id="grid"></section>
+  <div id="noItems" class="empty hide">No items to show in this category right now.</div>
+
+  <div class="trim-bead" role="presentation"></div>
+  <section class="panel" id="cartPanel">
+   <h2>Your Cart &amp; Checkout Preview</h2>
+   <div id="cartBody"></div>
+  </section>
+
+  <section class="heritage">
+   <div class="adire" role="presentation"></div>
+   <div class="txt"><h2>Rooted in Yorùbá heritage</h2><div class="muted">Our look is inspired by traditional Adire indigo cloth and Aṣọ Òkè weaving — patterns worn with pride for generations.</div></div>
+  </section>
+ </main>
+
+ <!-- ADMIN -->
+ <main id="admin" class="admin hide">
+  <div class="ahero"><h2>Phone Admin</h2><div class="muted">Manage Three Dots Young Fashions from your phone. Changes show on the Storefront straight away. Nothing here is saved to a server in this preview.</div></div>
+  <div class="cols">
+  <div>
+   <section class="panel">
+    <h2>1 · Markup Engine</h2>
+    <div class="muted">Retail = wholesale + markup, rounded to the nearest ₦100. The most specific rule wins: <b>single item</b> beats <b>category</b> beats <b>global</b>.</div>
+    <h3>Global markup (all products)</h3>
+    <div class="flex"><input type="number" id="gVal" min="0" step="1" inputmode="decimal" aria-label="Global markup value"><div class="unit" id="gUnit"><button data-u="pct">%</button><button data-u="ngn">₦</button></div></div>
+    <h3>Category overrides</h3>
+    <div id="catRules"></div>
+    <div class="stat" id="mkStats"></div>
+   </section>
+
+   <section class="panel">
+    <h2>2 · Category Sorting Check</h2>
+    <div class="stat" id="auditStats"></div>
+    <div id="auditList" class="small"></div>
+    <div class="flex" style="margin-top:8px"><button class="btn sm" id="undoBtn">↶ Undo last change</button><button class="btn sm" id="resetCatBtn">Reset all categories</button></div>
+    <div id="adminItems"></div>
+   </section>
+  </div>
+  <div>
+   <section class="panel">
+    <h2>3 · Auto Stock Sync</h2>
+    <label class="tgl"><input type="checkbox" id="autoHide" checked> Auto-hide sold-out items from the store</label>
+    <div class="small" style="margin:4px 0 8px">When this is off, sold-out items stay visible with a “Sold Out” badge and can’t be added to the cart.</div>
+    <div class="stat" id="stockStats"></div>
+    <div class="flex"><button class="btn sm accent" id="simBtn">Simulate Out-of-Stock Alert</button><button class="btn sm green" id="restockBtn">Restock All</button></div>
+    <h3>Sync log</h3>
+    <ul class="log" id="stockLog"></ul>
+   </section>
+   <section class="panel">
+    <h2>Store summary</h2>
+    <div id="summary" class="small"></div>
+   </section>
+  </div>
+  </div>
+ </main>
+
+ <div class="trim-asooke" role="presentation"></div>
+ <footer class="ftr"><b>Three Dots Young Fashions</b><br>Sample preview · Prices in Nigerian Naira (₦) · Checkout is for demonstration only</footer>
+</div>
+<div class="toast hide" id="toast"></div>
+
+<script>
+const CATS=[["gowns_abayas","Gowns & Abayas"],["two_piece_sets","Two-Piece Sets"],["dresses","Dresses"],["tops","Tops"],["bottoms","Bottoms"],["shoes_slippers","Shoes & Slippers"],["bags","Bags"],["accessories","Accessories"],["uncategorized_clothing","Uncategorized"]];
+const CL=Object.fromEntries(CATS);
+const ITEMS=[{"sku":"DT-CL-88705","title":"Wavy Stripe Shirt and Shorts Set","category":"two_piece_sets","wholesale":7000,"colors":"Beige, Black, White","flag":"","stock":"in_stock","img":"images/DT-CL-88705.webp","w":380,"h":372},{"sku":"DT-CL-88706","title":"Wavy Stripe Shirt and Shorts Set","category":"two_piece_sets","wholesale":10000,"colors":"Beige, Black, White","flag":"","stock":"in_stock","img":"images/DT-CL-88706.webp","w":380,"h":380},{"sku":"DT-CL-88708","title":"Flared-Sleeve Square-Neck Mermaid Maxi Dress","category":"gowns_abayas","wholesale":8000,"colors":"Red","flag":"caption_category_mismatch","stock":"in_stock","img":"images/DT-CL-88708.webp","w":380,"h":380},{"sku":"DT-CL-88710","title":"Flared-Sleeve Square-Neck Mermaid Maxi Dress","category":"gowns_abayas","wholesale":7500,"colors":"Burgundy","flag":"","stock":"in_stock","img":"images/DT-CL-88710.webp","w":380,"h":365},{"sku":"DT-CL-88711","title":"Flared-Sleeve Square-Neck Mermaid Maxi Dress","category":"gowns_abayas","wholesale":7500,"colors":"Lilac","flag":"","stock":"in_stock","img":"images/DT-CL-88711.webp","w":380,"h":380},{"sku":"DT-CL-88712","title":"Halter Cowl Top and Leopard Floral Capri Set","category":"two_piece_sets","wholesale":7000,"colors":"Pink, Leopard Print","flag":"","stock":"in_stock","img":"images/DT-CL-88712.webp","w":380,"h":374},{"sku":"DT-CL-88713","title":"Black & White Crochet Knit Top and Shorts Set","category":"two_piece_sets","wholesale":7000,"colors":"Black, White","flag":"","stock":"in_stock","img":"images/DT-CL-88713.webp","w":380,"h":377},{"sku":"DT-CL-88714","title":"Fang Fei Striped Feather-Sleeve Kaftan Maxi (6 Designs)","category":"gowns_abayas","wholesale":9000,"colors":"Blue, Orange, Mint Green, Pink, Red, Magenta","flag":"caption_category_mismatch","stock":"in_stock","img":"images/DT-CL-88714.webp","w":380,"h":516},{"sku":"DT-CL-88716","title":"Striped Fringe-Sleeve Kaftan Maxi","category":"gowns_abayas","wholesale":14000,"colors":"Orange, Purple, Blue","flag":"","stock":"in_stock","img":"images/DT-CL-88716.webp","w":380,"h":507},{"sku":"DT-CL-88717","title":"Printed Striped Feather-Sleeve Kaftan Maxi","category":"gowns_abayas","wholesale":14000,"colors":"Mint Green, Peach, Pink","flag":"","stock":"in_stock","img":"images/DT-CL-88717.webp","w":380,"h":472},{"sku":"DT-CL-88718","title":"Striped Fringe-Sleeve Kaftan Maxi","category":"gowns_abayas","wholesale":14000,"colors":"Orange, Purple, Blue","flag":"","stock":"in_stock","img":"images/DT-CL-88718.webp","w":380,"h":468},{"sku":"DT-CL-88719","title":"Ruffle Gingham Mini Sundress","category":"gowns_abayas","wholesale":10000,"colors":"Pink","flag":"","stock":"in_stock","img":"images/DT-CL-88719.webp","w":380,"h":380},{"sku":"DT-CL-88720","title":"Fang Fei Ruffle Gingham Sundress (3 Colours)","category":"gowns_abayas","wholesale":10000,"colors":"Pink, Blue, Yellow","flag":"","stock":"in_stock","img":"images/DT-CL-88720.webp","w":380,"h":380}];
+const SIZES=["S","M","L","XL"];
+const CITIES=[["Lagos",1500],["Abuja",2500],["Ibadan",2000],["Ado-Ekiti",2500],["Port Harcourt",3000],["Kano",3000],["Other city",3500]];
+const PAY=["Card","Bank Transfer","USSD","Pay on Delivery"];
+
+const S={
+ view:"store", mode:null,
+ global:{type:"pct",value:30}, catRule:{}, itemRule:{},
+ cat:{}, orig:{}, flag:{}, stock:{}, sel:{}, undo:[],
+ filter:"all", autoHide:true, cart:[], city:"Lagos", pay:"Card", name:"", placed:false, log:[]
+};
+ITEMS.forEach(it=>{S.cat[it.sku]=it.category;S.orig[it.sku]=it.category;S.flag[it.sku]=it.flag;S.stock[it.sku]=it.stock;S.sel[it.sku]="M";});
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ngn=n=>"₦"+Math.round(n).toLocaleString("en-US");
+const r100=n=>Math.round(n/100)*100;
+function ruleFor(it){
+ if(S.itemRule[it.sku]) return [S.itemRule[it.sku],"Item override"];
+ const c=S.cat[it.sku];
+ if(S.catRule[c]) return [S.catRule[c],"Category: "+CL[c]];
+ return [S.global,"Global"];
+}
+function price(it){const [r]=ruleFor(it);const raw=r.type==="pct"?it.wholesale*(1+r.value/100):it.wholesale+r.value;return Math.max(0,r100(raw));}
+function ruleTxt(r){return r.type==="pct"?("+"+r.value+"%"):("+"+ngn(r.value));}
+function visible(it){return !(S.autoHide && S.stock[it.sku]!=="in_stock");}
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hide");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add("hide"),1800);}
+
+/* ---------- mode / view ---------- */
+function fitFrame(){const f=$("frame");f.style.zoom="";if(S.mode==="desktop"&&document.documentElement.clientWidth<1024){f.style.zoom=(document.documentElement.clientWidth/1024).toFixed(4);}}
+window.addEventListener("resize",fitFrame);
+function setMode(m){S.mode=m;document.body.className="mode-"+m;fitFrame();$("mMobile").classList.toggle("on",m==="mobile");$("mDesktop").classList.toggle("on",m==="desktop");render();}
+function setView(v){S.view=v;$("store").classList.toggle("hide",v!=="store");$("admin").classList.toggle("hide",v!=="admin");$("vStore").classList.toggle("on",v==="store");$("vAdmin").classList.toggle("on",v==="admin");window.scrollTo(0,0);render();}
+$("mMobile").onclick=()=>setMode("mobile");$("mDesktop").onclick=()=>setMode("desktop");
+$("vStore").onclick=()=>setView("store");$("vAdmin").onclick=()=>setView("admin");
+
+/* ---------- storefront ---------- */
+function renderCats(){
+ const vis=ITEMS.filter(visible);
+ const cnt=c=>vis.filter(it=>S.cat[it.sku]===c).length;
+ const pills=[["all","All ("+vis.length+")"]];
+ ["gowns_abayas","two_piece_sets"].forEach(c=>pills.push([c,CL[c]+" ("+cnt(c)+")"]));
+ CATS.forEach(([c])=>{if(c!=="gowns_abayas"&&c!=="two_piece_sets"&&cnt(c)>0)pills.push([c,CL[c]+" ("+cnt(c)+")"]);});
+ pills.push(["under","Under ₦15,000 ("+vis.filter(it=>price(it)<15000).length+")"]);
+ if(!pills.some(p=>p[0]===S.filter))S.filter="all";
+ $("cats").innerHTML=pills.map(([k,l])=>'<button class="btn'+(S.filter===k?" on":"")+'" data-cat="'+k+'">'+esc(l)+'</button>').join("");
+}
+function renderGrid(){
+ let list=ITEMS.filter(visible);
+ if(S.filter==="under")list=list.filter(it=>price(it)<15000);
+ else if(S.filter!=="all")list=list.filter(it=>S.cat[it.sku]===S.filter);
+ $("noItems").classList.toggle("hide",list.length>0);
+ $("grid").innerHTML=list.map(it=>{
+  const so=S.stock[it.sku]!=="in_stock";
+  return '<article class="card'+(so?" soldout":"")+'">'+
+   '<div class="ph"><img src="'+it.img+'" alt="'+esc(it.title)+'" width="'+it.w+'" height="'+it.h+'" loading="lazy" decoding="async">'+
+   (so?'<span class="badge so">Sold Out</span>':'<span class="badge">In Stock</span>')+'</div>'+
+   '<div class="cb"><div class="ct">'+esc(it.title)+'</div>'+
+   '<div class="cc">'+esc(CL[S.cat[it.sku]])+(it.colors?" · "+esc(it.colors):"")+'</div>'+
+   '<div class="price">'+ngn(price(it))+'</div>'+
+   '<div class="sizes" aria-label="Size">'+SIZES.map(s=>'<button class="'+(S.sel[it.sku]===s?"on":"")+'" data-size="'+s+'" data-sku="'+it.sku+'">'+s+'</button>').join("")+'</div>'+
+   '<button class="btn primary add" data-add="'+it.sku+'"'+(so?" disabled":"")+'>'+(so?"Sold Out":"Quick Add")+'</button></div></article>';
+ }).join("");
+}
+function renderCart(){
+ const n=S.cart.reduce((a,c)=>a+c.qty,0);$("cartCount").textContent=n;
+ const b=$("cartBody");
+ if(!S.cart.length){b.innerHTML='<div class="muted">Your cart is empty. Tap <b>Quick Add</b> on any item to try the checkout preview.</div>'+(S.placed?'<div class="ok">Sample order placed (preview only). Thank you for trying Three Dots Young Fashions!</div>':"");return;}
+ let sub=0;
+ let h=S.cart.map((c,i)=>{const it=ITEMS.find(x=>x.sku===c.sku);const p=price(it);sub+=p*c.qty;
+  return '<div class="cart-item"><img src="'+it.img+'" alt="" loading="lazy"><div class="ci-main"><div class="ct">'+esc(it.title)+'</div><div class="small">Size '+c.size+' · '+ngn(p)+' each</div>'+
+  '<div class="qty"><button data-q="-1" data-i="'+i+'" aria-label="Decrease">−</button><b>'+c.qty+'</b><button data-q="1" data-i="'+i+'" aria-label="Increase">+</button><button class="btn sm" data-rm="'+i+'" style="width:auto">Remove</button></div></div><div class="price" style="font-size:15px">'+ngn(p*c.qty)+'</div></div>';}).join("");
+ const fee=(CITIES.find(c=>c[0]===S.city)||CITIES[0])[1];
+ h+='<label class="f" for="cname">Full name</label><input type="text" id="cname" placeholder="e.g. Ada O." value="'+esc(S.name)+'">';
+ h+='<label class="f" for="city">Delivery city</label><select id="city">'+CITIES.map(c=>'<option'+(c[0]===S.city?" selected":"")+'>'+c[0]+'</option>').join("")+'</select>';
+ h+='<label class="f">Payment method (preview)</label><div class="pay">'+PAY.map(p=>'<button class="btn'+(S.pay===p?" on":"")+'" data-pay="'+p+'">'+p+'</button>').join("")+'</div>';
+ h+='<div style="margin-top:10px"><div class="row"><span>Subtotal</span><b>'+ngn(sub)+'</b></div><div class="row"><span>Delivery to '+esc(S.city)+' (sample fee)</span><b>'+ngn(fee)+'</b></div><div class="row total"><span>Total</span><span>'+ngn(sub+fee)+'</span></div></div>';
+ h+='<button class="btn accent full" id="placeBtn" style="margin-top:10px">Place Sample Order (Preview)</button>';
+ h+='<div class="note">Preview only — no payment is taken and no order is sent.</div>';
+ b.innerHTML=h;
+}
+$("cartBtn").onclick=()=>{if(S.view!=="store")setView("store");$("cartPanel").scrollIntoView({behavior:"smooth"});};
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.cat){S.filter=t.dataset.cat;render();}
+ else if(t.dataset.size){S.sel[t.dataset.sku]=t.dataset.size;renderGrid();}
+ else if(t.dataset.add){const sku=t.dataset.add,size=S.sel[sku];const ex=S.cart.find(c=>c.sku===sku&&c.size===size);if(ex)ex.qty++;else S.cart.push({sku,size,qty:1});S.placed=false;renderCart();toast("Added to cart · Size "+size);}
+ else if(t.dataset.q){const c=S.cart[+t.dataset.i];c.qty+=+t.dataset.q;if(c.qty<=0)S.cart.splice(+t.dataset.i,1);renderCart();}
+ else if(t.dataset.rm){S.cart.splice(+t.dataset.rm,1);renderCart();}
+ else if(t.dataset.pay){S.pay=t.dataset.pay;renderCart();}
+ else if(t.id==="placeBtn"){S.cart=[];S.placed=true;renderCart();toast("Sample order placed (preview)");}
+ else if(t.dataset.gu){S.global.type=t.dataset.gu;render();}
+ else if(t.dataset.cu){const c=t.dataset.c;if(!S.catRule[c])S.catRule[c]={type:t.dataset.cu,value:S.global.value};else S.catRule[c].type=t.dataset.cu;render();}
+ else if(t.dataset.iu){const s=t.dataset.iu;const it=ITEMS.find(x=>x.sku===s);if(!S.itemRule[s]){const [r]=ruleFor(it);S.itemRule[s]={type:t.dataset.t,value:r.value};}else S.itemRule[s].type=t.dataset.t;render();}
+ else if(t.dataset.iclear){delete S.itemRule[t.dataset.iclear];render();}
+ else if(t.dataset.cclear){delete S.catRule[t.dataset.cclear];render();}
+ else if(t.dataset.undo){undoCat(t.dataset.undo);}
+ else if(t.dataset.stk){const s=t.dataset.stk;const was=S.stock[s];S.stock[s]=was==="in_stock"?"sold_out":"in_stock";cleanCart();log((S.stock[s]==="sold_out"?"Marked sold out: ":"Restocked: ")+title(s));render();}
+});
+document.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.id==="city"){S.city=t.value;renderCart();}
+ else if(t.id==="autoHide"){S.autoHide=t.checked;cleanCart();render();}
+ else if(t.dataset.catsel){changeCat(t.dataset.catsel,t.value);}
+ else if(t.dataset.irule!==undefined&&t.dataset.irule){const s=t.dataset.irule;const v=parseFloat(t.value);if(t.value===""||isNaN(v)){delete S.itemRule[s];}else{if(!S.itemRule[s]){const it=ITEMS.find(x=>x.sku===s);const [r]=ruleFor(it);S.itemRule[s]={type:r.type,value:0};}S.itemRule[s].value=Math.max(0,v);}render();}
+ else if(t.dataset.crule){const c=t.dataset.crule;const v=parseFloat(t.value);if(t.value===""||isNaN(v)){delete S.catRule[c];}else{if(!S.catRule[c])S.catRule[c]={type:"pct",value:0};S.catRule[c].value=Math.max(0,v);}render();}
+ else if(t.id==="gVal"){const v=parseFloat(t.value);S.global.value=isNaN(v)?0:Math.max(0,v);render();}
+});
+document.addEventListener("input",e=>{if(e.target.id==="cname")S.name=e.target.value;});
+
+/* ---------- admin ---------- */
+const title=s=>ITEMS.find(x=>x.sku===s).title;
+function log(m){S.log.unshift(new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+" · "+m);S.log=S.log.slice(0,8);}
+function cleanCart(){if(S.autoHide)S.cart=S.cart.filter(c=>S.stock[c.sku]==="in_stock");}
+function changeCat(sku,nc){const oc=S.cat[sku];if(oc===nc)return;S.undo.push({sku,from:oc,to:nc});S.cat[sku]=nc;toast("Moved to "+CL[nc]);render();}
+function undoCat(sku){for(let i=S.undo.length-1;i>=0;i--){if(!sku||S.undo[i].sku===sku){const u=S.undo.splice(i,1)[0];S.cat[u.sku]=u.from;toast("Undone");render();return;}}toast("Nothing to undo");}
+$("undoBtn").onclick=()=>undoCat();
+$("resetCatBtn").onclick=()=>{ITEMS.forEach(it=>{if(S.cat[it.sku]!==S.orig[it.sku])S.undo.push({sku:it.sku,from:S.cat[it.sku],to:S.orig[it.sku]});S.cat[it.sku]=S.orig[it.sku];});render();toast("Categories reset");};
+$("simBtn").onclick=()=>{const av=ITEMS.filter(it=>S.stock[it.sku]==="in_stock");if(!av.length){toast("All items are already sold out");return;}const it=av[Math.floor(Math.random()*av.length)];S.stock[it.sku]="sold_out";cleanCart();log("Out-of-stock alert received → "+it.title+" ("+it.sku+") marked Sold Out"+(S.autoHide?", hidden from store":""));render();toast("Out-of-stock alert applied");};
+$("restockBtn").onclick=()=>{ITEMS.forEach(it=>S.stock[it.sku]="in_stock");log("Restock All → every item marked In Stock");render();toast("All items restocked");};
+
+function unitBtns(type,attr){return '<div class="unit"><button class="'+(type==="pct"?"on":"")+'" '+attr+' data-u2="pct">%</button><button class="'+(type==="ngn"?"on":"")+'" '+attr+' data-u2="ngn">₦</button></div>';}
+
+function renderAdmin(){
+ // global
+ if(document.activeElement!==$("gVal"))$("gVal").value=S.global.value;
+ $("gUnit").innerHTML='<button data-gu="pct" class="'+(S.global.type==="pct"?"on":"")+'">%</button><button data-gu="ngn" class="'+(S.global.type==="ngn"?"on":"")+'">₦</button>';
+ // category rules
+ const used=[...new Set(ITEMS.map(it=>S.cat[it.sku]))];
+ $("catRules").innerHTML=used.map(c=>{const r=S.catRule[c];
+  return '<div class="flex" style="margin:6px 0"><div style="flex:1;min-width:120px;font-weight:700;color:#182B49">'+esc(CL[c])+' <span class="small">('+ITEMS.filter(it=>S.cat[it.sku]===c).length+')</span></div>'+
+  '<input type="number" min="0" inputmode="decimal" style="width:80px;flex:none" placeholder="'+(S.global.type==="pct"?S.global.value+"%":ngn(S.global.value))+'" value="'+(r?r.value:"")+'" data-crule="'+c+'" aria-label="Category markup for '+esc(CL[c])+'">'+
+  '<div class="unit"><button data-cu="pct" data-c="'+c+'" class="'+((r?r.type:S.global.type)==="pct"?"on":"")+'">%</button><button data-cu="ngn" data-c="'+c+'" class="'+((r?r.type:S.global.type)==="ngn"?"on":"")+'">₦</button></div>'+
+  (r?'<button class="btn sm" data-cclear="'+c+'">Clear</button>':'')+'</div>';}).join("")+'<div class="small">Leave a category blank to use the global markup.</div>';
+ const retail=ITEMS.map(price);const prof=ITEMS.map((it,i)=>retail[i]-it.wholesale);
+ $("mkStats").innerHTML='<div><b>'+ngn(Math.min(...retail))+' – '+ngn(Math.max(...retail))+'</b><span>Retail price range</span></div><div><b class="profit">'+ngn(prof.reduce((a,b)=>a+b,0)/prof.length)+'</b><span>Average profit per item</span></div>';
+
+ // audit
+ const flags=ITEMS.filter(it=>S.flag[it.sku]&&S.cat[it.sku]===S.orig[it.sku]);
+ const moved=ITEMS.filter(it=>S.cat[it.sku]!==S.orig[it.sku]);
+ const byCat={};ITEMS.forEach(it=>byCat[S.cat[it.sku]]=(byCat[S.cat[it.sku]]||0)+1);
+ $("auditStats").innerHTML='<div><b>'+ITEMS.length+'</b><span>Items imported</span></div><div><b style="color:'+(flags.length?"#8F2D3B":"#0F5132")+'">'+flags.length+'</b><span>Need category review</span></div><div><b>'+moved.length+'</b><span>Re-sorted by you</span></div>';
+ $("auditList").innerHTML='<b>Current sorting:</b> '+Object.keys(byCat).map(c=>esc(CL[c])+" ("+byCat[c]+")").join(" · ")+(flags.length?'<br><b style="color:#8F2D3B">Flagged:</b> '+flags.map(it=>it.sku+" — caption says “2-piece set” but the photo looks like a dress/kaftan, currently in "+esc(CL[S.cat[it.sku]])).join("<br>"):'<br><span class="profit">All flagged items have been reviewed.</span>');
+ $("adminItems").innerHTML=ITEMS.map(it=>{
+  const [r,src]=ruleFor(it);const p=price(it);const ir=S.itemRule[it.sku];
+  const flagged=S.flag[it.sku]&&S.cat[it.sku]===S.orig[it.sku];const ch=S.cat[it.sku]!==S.orig[it.sku];
+  const so=S.stock[it.sku]!=="in_stock";
+  return '<div class="aitem"><img src="'+it.img+'" alt="" loading="lazy"><div class="amain">'+
+   '<div class="ct">'+esc(it.title)+'</div><div class="small">'+it.sku+(so?' · <b style="color:#8F2D3B">Sold Out</b>':' · In Stock')+'</div>'+
+   (flagged?'<span class="flag">⚠ Review: caption / category mismatch</span>':"")+(ch?'<span class="changed">Re-sorted from '+esc(CL[S.orig[it.sku]])+'</span>':"")+
+   '<label class="f">Category</label><div class="flex"><select data-catsel="'+it.sku+'" aria-label="Category for '+esc(it.title)+'">'+CATS.map(([c,l])=>'<option value="'+c+'"'+(S.cat[it.sku]===c?" selected":"")+'>'+esc(l)+'</option>').join("")+'</select>'+(ch?'<button class="btn sm" data-undo="'+it.sku+'">Undo</button>':"")+'</div>'+
+   '<label class="f">Single-item markup override (blank = none)</label><div class="flex"><input type="number" min="0" inputmode="decimal" style="width:80px;flex:none" value="'+(ir?ir.value:"")+'" data-irule="'+it.sku+'" placeholder="—">'+
+   '<div class="unit"><button data-iu="'+it.sku+'" data-t="pct" class="'+((ir?ir.type:r.type)==="pct"?"on":"")+'">%</button><button data-iu="'+it.sku+'" data-t="ngn" class="'+((ir?ir.type:r.type)==="ngn"?"on":"")+'">₦</button></div>'+(ir?'<button class="btn sm" data-iclear="'+it.sku+'">Clear</button>':"")+'</div>'+
+   '<div class="math">Wholesale <b>'+ngn(it.wholesale)+'</b> → '+esc(src)+' <b>'+ruleTxt(r)+'</b> → Retail <b>'+ngn(p)+'</b> → Profit <span class="profit">'+ngn(p-it.wholesale)+'</span></div>'+
+   '<div class="flex" style="margin-top:6px"><button class="btn sm'+(so?"":" on")+'" data-stk="'+it.sku+'">'+(so?"Mark In Stock":"Mark Sold Out")+'</button></div>'+
+   '</div></div>';}).join("");
+
+ // stock
+ const inS=ITEMS.filter(it=>S.stock[it.sku]==="in_stock").length;
+ $("stockStats").innerHTML='<div><b>'+inS+'</b><span>In stock</span></div><div><b style="color:#8F2D3B">'+(ITEMS.length-inS)+'</b><span>Sold out</span></div><div><b>'+ITEMS.filter(visible).length+'</b><span>Shown in store</span></div>';
+ $("stockLog").innerHTML=S.log.length?S.log.map(l=>"<li>"+esc(l)+"</li>").join(""):'<li>No stock changes yet. Tap “Simulate Out-of-Stock Alert” to test.</li>';
+ const cartN=S.cart.reduce((a,c)=>a+c.qty,0);
+ $("summary").innerHTML='Global markup: <b>'+ruleTxt(S.global)+'</b> · Category overrides: <b>'+Object.keys(S.catRule).length+'</b> · Item overrides: <b>'+Object.keys(S.itemRule).length+'</b><br>Cart currently holds <b>'+cartN+'</b> item(s). Switch to <b>Storefront</b> to see your changes live.';
+}
+
+function render(){renderCats();renderGrid();renderCart();if(S.view==="admin")renderAdmin();}
+const narrow=document.documentElement.clientWidth<760;
+setMode(narrow?"mobile":"desktop");
+</script>
+</body>
+</html>
